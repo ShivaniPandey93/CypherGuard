@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String            @id @default(cuid())
+  email         String            @unique
+  passwordHash  String
+  displayName   String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  settings      Settings?
+  analyses      AnalysisRecord[]
+  generations   GenerationEvent[]
+  refreshTokens RefreshToken[]
+}
+
+model Settings {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accent    String   @default("cyan")
+  animSpeed Float    @default(1.0)
+  fontSize  Int      @default(16)
+  compact   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model AnalysisRecord {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  score        Int
+  level        String // Very Weak | Weak | Moderate | Strong | Very Strong
+  entropy      Float
+  lengthChars  Int
+  hasUpper     Boolean
+  hasLower     Boolean
+  hasNumbers   Boolean
+  hasSymbols   Boolean
+  isCommon     Boolean
+  dictHitCount Int
+  wasBreached  Boolean  @default(false)
+  breachCount  Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model GenerationEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String // "password" | "passphrase"
+  length      Int?
+  wordCount   Int?
+  optionsJson String   @default("{}")
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revoked   Boolean  @default(false)
+
+  @@index([userId])
+}

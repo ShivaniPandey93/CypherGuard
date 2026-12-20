@@ -1,0 +1,57 @@
+[
+  {
+    "id": "strong-passwords",
+    "icon": "KeyRound",
+    "title": "Build genuinely strong passwords",
+    "summary": "Length beats complexity — aim for 16+ characters.",
+    "points": [
+      "Prefer length over forced complexity rules; a long passphrase beats a short jumble.",
+      "Avoid dictionary words, names, and predictable substitutions (@ for a, 0 for o).",
+      "Never reuse a password across more than one account."
+    ]
+  },
+  {
+    "id": "password-managers",
+    "icon": "Vault",
+    "title": "Use a password manager",
+    "summary": "Let software remember unique passwords for every account.",
+    "points": [
+      "A manager generates and stores a unique, high-entropy password per site.",
+      "You only need to remember one strong master password (or passphrase).",
+      "Look for managers with zero-knowledge encryption and open security audits."
+    ]
+  },
+  {
+    "id": "mfa",
+    "icon": "Smartphone",
+    "title": "Turn on multi-factor authentication",
+    "summary": "A second factor stops most account-takeover attempts cold.",
+    "points": [
+      "Prefer authenticator apps or hardware keys over SMS where possible.",
+      "Enable MFA first on email, banking, and password-manager accounts.",
+      "Keep backup codes somewhere safe and offline."
+    ]
+  },
+  {
+    "id": "reuse-risk",
+    "icon": "Repeat",
+    "title": "Password reuse is the #1 risk",
+    "summary": "One breach elsewhere can compromise every reused password.",
+    "points": [
+      "Attackers replay breached email/password pairs across hundreds of sites (credential stuffing).",
+      "Rotate anything that shares a password with a breached service.",
+      "Check your accounts against breach-notification services regularly."
+    ]
+  },
+  {
+    "id": "common-mistakes",
+    "icon": "TriangleAlert",
+    "title": "Common mistakes to avoid",
+    "summary": "Small habits that quietly weaken your security.",
+    "points": [
+      "Writing passwords in plain text notes or unencrypted files.",
+      "Using personal info (birthdays, pet names) that's easy to guess or find online.",
+      "Sharing passwords over email or chat instead of a secure vault."
+    ]
+  }
+]
